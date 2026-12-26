@@ -83,6 +83,7 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+    section, h2, #content { scroll-margin-top: 92px; }
     body {
       min-height: 100vh;
       color: var(--text);
@@ -152,10 +153,13 @@
       border-radius: 50%;
     }
     .nav {
-      display: none;
-      gap: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
       color: var(--muted);
       font-size: 14px;
+      order: 3;
+      width: 100%;
     }
     .nav a { text-decoration: none; }
     .nav a:hover { color: var(--text); }
@@ -255,10 +259,12 @@
       background: rgba(16, 32, 51, 0.7);
     }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid var(--line); }
+    td:nth-child(n+2), th:nth-child(n+2) { white-space: nowrap; }
     th { color: var(--muted); font-weight: 600; }
     tr:last-child td { border-bottom: 0; }
     .gold { color: var(--gold); font-weight: 700; }
+    .cell-label { display: none; }
     .note { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
 
     .guides { display: grid; gap: 12px; }
@@ -281,11 +287,29 @@
       font-size: 13px;
     }
     .footer-inner { padding: 20px 0 32px; display: grid; gap: 10px; }
-    .footer a { color: var(--cyan); }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+    .footer a {
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 0;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 
+    @media (max-width: 560px) {
+      .table-wrap { overflow: visible; }
+      table, thead, tbody, tr, th, td { display: block; width: 100%; }
+      thead { display: none; }
+      tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+      tr:last-child { border-bottom: 0; }
+      td { border: 0; padding: 2px 0; white-space: normal; }
+      td:first-child { font-weight: 700; margin-bottom: 4px; }
+      td:nth-child(n+2) { color: var(--muted); font-size: 14px; }
+      td.gold { color: var(--gold); font-size: 16px; }
+      .cell-label { display: inline; margin-right: 8px; color: var(--muted); font-weight: 600; font-size: 12px; }
+    }
     @media (min-width: 720px) {
-      .nav { display: flex; }
+      .nav { order: 0; width: auto; }
       .stats { grid-template-columns: repeat(4, 1fr); }
       .grid { grid-template-columns: 1fr 1fr; }
       .guides { grid-template-columns: 1fr 1fr; }
@@ -331,7 +355,7 @@
 
   <header class="header">
     <div class="wrap header-inner">
-      <a class="brand" href="https://ksarion-ya.github.io/fragradar/">
+      <a class="brand" href="./">
         <span class="brand-mark" aria-hidden="true"></span>
         FragRadar
       </a>
@@ -476,14 +500,14 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>Plush Pepe</td><td class="gold">9 999 TON</td><td>$7 299</td><td>599 940 ₽</td></tr>
-            <tr><td>Intelligence Cup</td><td class="gold">3 499 TON</td><td>$2 554</td><td>209 940 ₽</td></tr>
-            <tr><td>Algorithm Cup</td><td class="gold">3 000 TON</td><td>$2 190</td><td>180 000 ₽</td></tr>
-            <tr><td>Heart Locket</td><td class="gold">1 778 TON</td><td>$1 298</td><td>106 680 ₽</td></tr>
-            <tr><td>Resistance Dog</td><td class="gold">710 TON</td><td>$518</td><td>42 600 ₽</td></tr>
-            <tr><td>Durov's Cap</td><td class="gold">639 TON</td><td>$466</td><td>38 340 ₽</td></tr>
-            <tr><td>Precious Peach</td><td class="gold">400 TON</td><td>$292</td><td>24 000 ₽</td></tr>
-            <tr><td>Scared Cat</td><td class="gold">383 TON</td><td>$280</td><td>22 980 ₽</td></tr>
+            <tr><td>Plush Pepe</td><td class="gold"><span class="cell-label"><span class="i18n-ru">Флор</span><span class="i18n-en">Floor</span></span>9 999 TON</td><td><span class="cell-label">USD</span>$7 299</td><td><span class="cell-label">RUB</span>599 940 ₽</td></tr>
+            <tr><td>Intelligence Cup</td><td class="gold"><span class="cell-label"><span class="i18n-ru">Флор</span><span class="i18n-en">Floor</span></span>3 499 TON</td><td><span class="cell-label">USD</span>$2 554</td><td><span class="cell-label">RUB</span>209 940 ₽</td></tr>
+            <tr><td>Algorithm Cup</td><td class="gold"><span class="cell-label"><span class="i18n-ru">Флор</span><span class="i18n-en">Floor</span></span>3 000 TON</td><td><span class="cell-label">USD</span>$2 190</td><td><span class="cell-label">RUB</span>180 000 ₽</td></tr>
+            <tr><td>Heart Locket</td><td class="gold"><span class="cell-label"><span class="i18n-ru">Флор</span><span class="i18n-en">Floor</span></span>1 778 TON</td><td><span class="cell-label">USD</span>$1 298</td><td><span class="cell-label">RUB</span>106 680 ₽</td></tr>
+            <tr><td>Resistance Dog</td><td class="gold"><span class="cell-label"><span class="i18n-ru">Флор</span><span class="i18n-en">Floor</span></span>710 TON</td><td><span class="cell-label">USD</span>$518</td><td><span class="cell-label">RUB</span>42 600 ₽</td></tr>
+            <tr><td>Durov's Cap</td><td class="gold"><span class="cell-label"><span class="i18n-ru">Флор</span><span class="i18n-en">Floor</span></span>639 TON</td><td><span class="cell-label">USD</span>$466</td><td><span class="cell-label">RUB</span>38 340 ₽</td></tr>
+            <tr><td>Precious Peach</td><td class="gold"><span class="cell-label"><span class="i18n-ru">Флор</span><span class="i18n-en">Floor</span></span>400 TON</td><td><span class="cell-label">USD</span>$292</td><td><span class="cell-label">RUB</span>24 000 ₽</td></tr>
+            <tr><td>Scared Cat</td><td class="gold"><span class="cell-label"><span class="i18n-ru">Флор</span><span class="i18n-en">Floor</span></span>383 TON</td><td><span class="cell-label">USD</span>$280</td><td><span class="cell-label">RUB</span>22 980 ₽</td></tr>
           </tbody>
         </table>
       </div>
